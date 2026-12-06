@@ -137,4 +137,4 @@ Known gaps: Disneyland tax on tickets is not stated on Disney's pages, so none i
 
 Released under the [MIT License](LICENSE).
 
-MIT. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE).
