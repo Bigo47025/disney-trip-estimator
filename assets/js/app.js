@@ -1,4 +1,4 @@
-/* Disney Trip Estimator UI. Reads prices.json, renders dropdowns, calls Estimator.estimate on every change. */
+/* Disney Trip Estimator UI. Reads data/prices.json, renders dropdowns, calls Estimator.estimate on every change. */
 (function () {
   "use strict";
   var E = window.Estimator, $ = function (s) { return document.querySelector(s); };
@@ -134,13 +134,13 @@
     });
   }
 
-  fetch("prices.json").then(function (r) { return r.json(); }).then(function (p) {
+  fetch("data/prices.json").then(function (r) { return r.json(); }).then(function (p) {
     prices = p; renderSources(); buildDest();
     state = Object.assign(defaults(), location.hash.length > 1 ? E.decodeState(location.hash) : {});
     if (location.hash.length > 1 && E.decodeState(location.hash).dest) { /* decoded state already includes dest */ }
     wire(); render(); document.documentElement.setAttribute("data-ready", "1");
   }).catch(function (e) {
-    var m = $("#result"); m.textContent = "Could not load prices.json. If you opened this file directly, serve the folder with a local web server instead (python3 -m http.server).";
+    var m = $("#result"); m.textContent = "Could not load data/prices.json. If you opened this file directly, serve the folder with a local web server instead (python3 -m http.server).";
     console.error(e);
   });
 })();

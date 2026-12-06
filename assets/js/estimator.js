@@ -1,5 +1,5 @@
 /* Disney Trip Estimator: core math. No DOM, so it also runs in Node for tests.
-   Everything here produces ESTIMATES from the dated table in prices.json. It is not Disney pricing. */
+   Everything here produces ESTIMATES from the dated table in data/prices.json. It is not Disney pricing. */
 (function (root) {
   "use strict";
 

@@ -5,15 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Disney Trip Estimator · pick, click, get a price range</title>
 <meta name="description" content="An unofficial Disney vacation price estimator. Pick Walt Disney World or Disneyland, dates, hotel, tickets and dining from dropdowns and get a low, typical and high estimate with sources.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Disney Trip Estimator · pick, click, get a price range">
+  <meta property="og:description" content="An unofficial Disney vacation price estimator. Pick Walt Disney World or Disneyland, dates, hotel, tickets and dining from dropdowns and get a low, typical and high estimate with sources.">
+  <meta property="og:url" content="https://bigo47025.github.io/disney-trip-estimator/">
+  <meta property="og:image" content="https://bigo47025.github.io/disney-trip-estimator/docs/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101a3d">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 <a class="skip" href="#result">Skip to the estimate</a>
 <header class="top no-print">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28"><span>Disney Trip Estimator</span></a>
+    <a class="brand" href="./"><img src="assets/img/icon.svg" alt="" width="28" height="28"><span>Disney Trip Estimator</span></a>
     <span class="tag">Unofficial · estimates only</span>
   </div>
 </header>
@@ -106,7 +114,7 @@
 
   <section class="card method" id="sources">
     <h2>Where the numbers come from</h2>
-    <p>Every price is in <a href="prices.json"><code>prices.json</code></a>, with the date each source was checked. Sources:</p>
+    <p>Every price is in <a href="data/prices.json"><code>data/prices.json</code></a>, with the date each source was checked. Sources:</p>
     <ul class="srcs" id="srcList"></ul>
     <h3>How the low, typical and high are made</h3>
     <ul>
@@ -124,7 +132,7 @@
   <p class="no-print">MIT licensed · <a href="https://github.com/Bigo47025/disney-trip-estimator">source on GitHub</a> · saves nothing; your choices live only in the link in your address bar.</p>
 </footer>
 <div class="toast no-print" id="toast" role="status"></div>
-<script src="estimator.js"></script>
-<script src="app.js"></script>
+<script src="assets/js/estimator.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 const assert = require("assert");
-const E = require("../estimator.js");
-const P = require("../prices.json");
+const E = require("../assets/js/estimator.js");
+const P = require("../data/prices.json");
 let n = 0;
 function t(name, fn) { fn(); n++; console.log("ok   " + name); }
 const base = { dest: "wdw", month: "2027-03", nights: 5, adults: 2, kids: 0, infants: 0, parks: ["EPCOT"], days: 4, hopper: false, hotel: "pop", rooms: "auto", ll: "none", food: "none" };
