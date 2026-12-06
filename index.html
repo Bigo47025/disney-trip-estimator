@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disney Trip Estimator · pick, click, get a price range</title>
+<meta name="description" content="An unofficial Disney vacation price estimator. Pick Walt Disney World or Disneyland, dates, hotel, tickets and dining from dropdowns and get a low, typical and high estimate with sources.">
+<meta name="theme-color" content="#101a3d">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#result">Skip to the estimate</a>
+<header class="top no-print">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28"><span>Disney Trip Estimator</span></a>
+    <span class="tag">Unofficial · estimates only</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Vacation price estimate</p>
+    <h1>Click through your trip. <em>See the price range.</em></h1>
+    <p class="lede">Pick a destination, month, hotel, tickets and food from the dropdowns. You get an itemized estimate with low, typical and high totals, per person and per day. Then a button takes you to Disney's own site for the real quote.</p>
+    <p class="banner" role="note"><strong>This is an estimate, not an official quote.</strong> Prices come from a dated public table (<span id="asOf">Dec 6, 2026</span>) with sources listed below. Real prices change by date and offer.</p>
+  </section>
+
+  <div class="layout">
+    <form id="trip" class="form no-print" autocomplete="off" onsubmit="return false">
+      <fieldset class="card">
+        <legend><span class="n">1</span> Where</legend>
+        <div class="dest" id="destGrid" role="radiogroup" aria-label="Destination"></div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">2</span> When and how long</legend>
+        <div class="grid2">
+          <label class="field"><span>Month</span><select id="month"></select></label>
+          <label class="field"><span>Nights</span><select id="nights"></select></label>
+        </div>
+        <p class="hint" id="monthHint"></p>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">3</span> Who is going</legend>
+        <div class="grid3">
+          <label class="field"><span>Adults (10+)</span><select id="adults"></select></label>
+          <label class="field"><span>Kids (3 to 9)</span><select id="kids"></select></label>
+          <label class="field"><span>Under 3 (free)</span><select id="infants"></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">4</span> Tickets</legend>
+        <div class="field"><span>Parks you want to see</span><div class="chips" id="parkChips" role="group" aria-label="Parks"></div></div>
+        <div class="grid2">
+          <label class="field"><span>Ticket days</span><select id="days"></select></label>
+          <div class="field"><span>Park Hopper</span><button type="button" class="switch" id="hopper" role="switch" aria-checked="false"><i></i><b id="hopperText">Off: one park per day</b></button></div>
+        </div>
+        <p class="hint" id="ticketHint"></p>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">5</span> Where you sleep</legend>
+        <label class="field"><span>Hotel</span><select id="hotel"></select></label>
+        <div class="grid2">
+          <label class="field" id="offWrap" hidden><span>Your nightly budget</span><select id="offNightly"></select></label>
+          <label class="field" id="roomsWrap"><span>Rooms</span><select id="rooms"></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">6</span> Extras and food</legend>
+        <label class="field"><span>Lightning Lane Multi Pass</span><select id="ll"></select></label>
+        <label class="field"><span>Food</span><select id="food"></select></label>
+        <p class="hint" id="foodHint"></p>
+      </fieldset>
+    </form>
+
+    <section class="result" id="result" aria-live="polite" tabindex="-1">
+      <div class="panel">
+        <p class="eyebrow" id="rTitle"></p>
+        <div class="big"><span id="rTypical"></span><small>typical total</small></div>
+        <div class="range" aria-hidden="true"><i id="rBar"></i></div>
+        <div class="rr"><span>Low <b id="rLow"></b></span><span>High <b id="rHigh"></b></span></div>
+        <div class="kpis">
+          <div><small>Per person</small><b id="rPP"></b><em id="rPPr"></em></div>
+          <div><small>Per trip day</small><b id="rPD"></b><em id="rPDr"></em></div>
+        </div>
+        <ul class="warn" id="rWarn"></ul>
+        <div class="tablewrap"><table class="items"><thead><tr><th>Item</th><th>Low</th><th>Typical</th><th>High</th></tr></thead><tbody id="rRows"></tbody><tfoot id="rFoot"></tfoot></table></div>
+        <ul class="notes" id="rNotes"></ul>
+        <p class="excl" id="rExcl"></p>
+        <div class="actions no-print">
+          <button type="button" class="btn" id="copyBtn">Copy summary</button>
+          <button type="button" class="btn" id="linkBtn">Copy share link</button>
+          <button type="button" class="btn" id="printBtn">Print</button>
+          <details class="menu" id="quoteMenu"><summary class="btn primary">Get official quote ↗</summary>
+            <div class="pop" id="quoteLinks"></div></details>
+        </div>
+        <p class="fine">The quote buttons open Disney's own pages in a new tab. Nothing from this page is sent to them.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card method" id="sources">
+    <h2>Where the numbers come from</h2>
+    <p>Every price is in <a href="prices.json"><code>prices.json</code></a>, with the date each source was checked. Sources:</p>
+    <ul class="srcs" id="srcList"></ul>
+    <h3>How the low, typical and high are made</h3>
+    <ul>
+      <li><b>Walt Disney World tickets</b> are published as a low-to-high range across dates. We pick where in the range your month falls from a season index, so a December trip lands near the top and a quiet month near the middle. Low and high are a band around that point. This is a simplification: real prices are set per date.</li>
+      <li><b>Walt Disney World hotels</b> use each resort's published low-to-high nightly range and the same season index, mapped to the part of the range that monthly averages actually cover.</li>
+      <li><b>Disneyland</b> multi-day tickets are fixed prices. One-day tickets depend on a tier calendar, so low, typical and high are three tiers for your month. Hotels use the low, middle and upper part of a published range.</li>
+      <li><b>Food budgets</b> are per-day averages with a ±15% band. Kids ages 3 to 9 count as 60% of an adult. That share is our assumption.</li>
+      <li>We never scrape Disney. Prices are typed from the dated sources above and can go stale. Use <b>Get official quote</b> to confirm.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p><strong>Unofficial fan project.</strong> Not affiliated with, endorsed by, or connected to The Walt Disney Company or its parks. Names such as "Walt Disney World", "Disneyland" and resort names are trademarks of their owners and appear only so you can tell which place an estimate is for. No Disney logos or artwork are used. Estimates only; nothing here is a price offer.</p>
+  <p class="no-print">MIT licensed · <a href="https://github.com/Bigo47025/disney-trip-estimator">source on GitHub</a> · saves nothing; your choices live only in the link in your address bar.</p>
+</footer>
+<div class="toast no-print" id="toast" role="status"></div>
+<script src="estimator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
